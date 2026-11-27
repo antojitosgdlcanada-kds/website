@@ -367,6 +367,7 @@ footer {
     <img id="ag-img" src="" alt="Menu Item">
     <button class="ag-btn ag-next" onclick="moveSlide(1)">&#10095;</button>
   </div>
+  
   <div class="ag-info">
     <h3 id="ag-title"></h3>
     <p id="ag-desc"></p>
@@ -377,44 +378,54 @@ footer {
 
 <script>
   const items = [
-    { t: "4 Enchiladas for $20", i: "https://github.com", d: "Enjoy 4 authentic Mexican Enchiladas in Vernon! Four rolled corn tortillas with traditional salsa, topped with fresh lettuce, sour cream, and parmesan or feta cheese. Filled with your choice of seasoned chicken or melted mozzarella. Made fresh con sazón, offering the perfect portion and authentic flavor.", n: "Gluten-free corn tortillas used. Vegan cheese option available upon request." },
-    { t: "3 Tacos per $18", i: "https://github.com", d: "Savor 3 authentic Mexican \"Tacos de Guisado\" in Vernon! We honor our heritage by serving true traditional recipes from Guadalajara, rooted in the ancient power of corn, rather than fast-food or fusion. Enjoy three soft, handmade corn tortillas filled with rich, slowly simmered home-cooked stews, topped simply with fresh onion and cilantro.", n: "True to our roots, our menu focuses on Guadalajara's traditional stews and handmade corn tortillas, which is why you won't find burritos or Tex-Mex here. 100% Gluten-Free corn masa." },
-    { t: "3 Gorditas per $18", i: "https://github.com", d: "Savor 3 thick, handmade corn gorditas in Vernon! Made from scratch with traditional gluten-free masa, each classic Jalisco bite is stuffed with your choice of savory Mexican stew. Beautifully topped with fresh lettuce, sour cream, and parmesan or Feta cheese for a satisfying meal.", n: "100% Gluten-free corn masa. Vegetarian and vegan stew options available upon request." },
-    { t: "Mole with Handmade Tortillas $20", i: "https://github.com", d: "Experience our authentic family recipe for Mexican Mole in Vernon! Sweet, smoky, and perfectly balanced, this traditional dish is served with tender chicken, Mexican rice, and warm, soft handmade corn tortillas. A rich and comforting taste of Jalisco straight to your table.", n: "Contains nuts and seeds. Handmade corn tortillas are naturally gluten-free." },
-    { t: "Lonche (torta) $18", i: "https://github.com", d: "Discover the ultimate Mexican sandwich in Vernon! Our iconic Guadalajara Lonche features fresh, traditional bread baked in-house every morning. It is generously filled with savory marinated pork leg, offering a perfectly satisfying, authentic tapatío flavor in downtown BC.", n: "Our signature bread is baked fresh from scratch daily. Contains gluten." },
-    { t: "Pozole $16", i: "https://github.com", d: "Warm up with our traditional Mexican Pozole in Vernon! This iconic hominy soup features a rich, deeply flavorful broth straight from Jalisco. Served hot and accompanied by fresh cabbage, crisp radish, and lime to customize your perfect bowl of authentic comfort food.", n: "Naturally gluten-free. Served with traditional toppings on the side." },
-    { t: "Quesadillas $6 each", i: "https://github.com", d: "Treat yourself to an authentic Mexican quesadilla in Vernon! Made with a soft, handmade corn tortilla pressed fresh and filled with melted mozzarella cheese. Customize your perfect bite by adding delicious seasoned chicken or savory beans.", n: "Naturally Gluten-Free since we use 100% corn masa. Vegetarian and chicken options available." },
-    { t: "Tostadas $6 each", i: "https://github.com", d: "Enjoy a crispy, traditional Mexican tostada in Vernon! Made with a crunchy corn tortilla layered with savory fried beans and your choice of delicious stew. Beautifully topped with fresh lettuce, sour cream, and your choice of parmesan or feta cheese. A perfect, authentic bite.", n: "" },
-    { t: "Atole $6", i: "https://github.com", d: "Experience a warm cup of history with our traditional Mexican Atole in Vernon! This comforting pre-Hispanic beverage dates back thousands of years to the ancient origins of Mesoamerican culture. Made from cooked corn dough and milk, it is gently sweetened and infused with classic ingredients like vanilla, chocolate, or strawberry. Perfect for a cozy day in the Okanagan.", n: "An ancient, traditional beverage originating in Mesoamerica. Naturally gluten-free. Ask your server for today's available flavors (Vanilla, Chocolate, or Strawberry). Contains dairy." },
-    { t: "Jericalla $6", i: "https://github.com", d: "Discover Guadalajara's most famous hidden gem right here in Vernon, BC! A unique, traditional Mexican baked custard made from whole milk, eggs, cinnamon, and vanilla. It features a silky, smooth texture similar to flan, but with an accidentally iconic, beautifully roasted golden-brown top. A legendary tapatío treat!", n: "Proudly the only restaurant serving authentic Jericalla in British Columbia! Originating in the 18th century at Guadalajara's Hospicio Cabañas, a nun accidentally left this custard in the oven too long. The burnt top was a mistake the children loved, creating a timeless Jalisco tradition. Contains dairy and eggs. Naturally Gluten-Free." },
-    { t: "Margaritas $11", i: "https://github.com", d: "Treat yourself to the best handcrafted Margaritas in Vernon, BC! Made fresh with premium tequila and fresh-squeezed lime juice. Choose your favorite style: served in a classic salted-rim martini glass or with a traditional, savory chili-powder rim. A crisp, authentic tapatío cocktail perfect for any day in the Okanagan.", n: "" },
-    { t: "Michelada $10", i: "https://github.com", d: "Cool down with the best authentic Mexican beer cocktail in Vernon! Our famous Michelada is a savory, spicy, and deeply refreshing mix featuring a crisp, ice-cold beer. Served in a traditional Tajín-rimmed glass with fresh lime juice, Clamato, and our exclusive house-blend of authentic savory sauces. The ultimate tapatío refreshment!", n: "" },
-    { t: "Rusa Tapatia $6", i: "https://github.com", d: "Quench your thirst with our ultimate refreshing Mexican Rusa Tapatía in Vernon! A traditional, bubbly beverage straight from Guadalajara. We craft it with crisp sparkling soda, fresh lemon juice, sea salt, and a special splash of premium local British Columbia grapefruit juice for the perfect citrus twist.", n: "Our unique twist on a Jalisco classic, proudly featuring locally sourced BC grapefruit juice! Naturally Gluten-Free, vegan, and alcohol-free. Non-alcoholic cocktail." },
-    { t: "Side of Refried Beans $4", i: "https://github.com", d: "Complete your authentic Mexican meal in Vernon with a side of our traditional refried pinto beans! Slowly simmered for a rich, creamy texture and generously topped with crumbled feta cheese. The classic savory companion for any dish.", n: "Naturally Gluten-Free. Can be served without cheese for a 100% vegan side." },
-    { t: "Fresh Homemade Guacamole $6", i: "https://github.com", d: "Enjoy our fresh, made-from-scratch guacamole in Vernon! Handcrafted daily using ripe avocados, fresh lime juice, cilantro, and a touch of sea salt for a vibrant, creamy, and authentic Mexican flavor.", n: "Made fresh in-house daily. Naturally Gluten-Free and 100% vegan." },
+    { t: "4 Enchiladas for $20", i: "https://githubusercontent.com", d: "Enjoy 4 authentic Mexican Enchiladas in Vernon! Four rolled corn tortillas with traditional salsa, topped with fresh lettuce, sour cream, and parmesan or feta cheese. Filled with your choice of seasoned chicken or melted mozzarella. Made fresh con sazón, offering the perfect portion and authentic flavor.", n: "Gluten-free corn tortillas used. Vegan cheese option available upon request." },
+    { t: "3 Tacos per $18", i: "https://githubusercontent.com", d: "Savor 3 authentic Mexican \"Tacos de Guisado\" in Vernon! We honor our heritage by serving true traditional recipes from Guadalajara, rooted in the ancient power of corn, rather than fast-food or fusion. Enjoy three soft, handmade corn tortillas filled with rich, slowly simmered home-cooked stews, topped simply with fresh onion and cilantro.", n: "True to our roots, our menu focuses on Guadalajara's traditional stews and handmade corn tortillas, which is why you won't find burritos or Tex-Mex here. 100% Gluten-Free corn masa." },
+    { t: "3 Gorditas per $18", i: "https://githubusercontent.com", d: "Savor 3 thick, handmade corn gorditas in Vernon! Made from scratch with traditional gluten-free masa, each classic Jalisco bite is stuffed with your choice of savory Mexican stew. Beautifully topped with fresh lettuce, sour cream, and parmesan or Feta cheese for a satisfying meal.", n: "100% Gluten-free corn masa. Vegetarian and vegan stew options available upon request." },
+    { t: "Mole with Handmade Tortillas $20", i: "https://githubusercontent.com", d: "Experience our authentic family recipe for Mexican Mole in Vernon! Sweet, smoky, and perfectly balanced, this traditional dish is served with tender chicken, Mexican rice, and warm, soft handmade corn tortillas. A rich and comforting taste of Jalisco straight to your table.", n: "Contains nuts and seeds. Handmade corn tortillas are naturally gluten-free." },
+    { t: "Lonche (torta) $18", i: "https://githubusercontent.com", d: "Discover the ultimate Mexican sandwich in Vernon! Our iconic Guadalajara Lonche features fresh, traditional bread baked in-house every morning. It is generously filled with savory marinated pork leg, offering a perfectly satisfying, authentic tapatío flavor in downtown BC.", n: "Our signature bread is baked fresh from scratch daily. Contains gluten." },
+    { t: "Pozole $16", i: "https://githubusercontent.com", d: "Warm up with our traditional Mexican Pozole in Vernon! This iconic hominy soup features a rich, deeply flavorful broth straight from Jalisco. Served hot and accompanied by fresh cabbage, crisp radish, and lime to customize your perfect bowl of authentic comfort food.", n: "Naturally gluten-free. Served with traditional toppings on the side." },
+    { t: "Quesadillas $6 each", i: "https://githubusercontent.com", d: "Treat yourself to an authentic Mexican quesadilla in Vernon! Made with a soft, handmade corn tortilla pressed fresh and filled with melted mozzarella cheese. Customize your perfect bite by adding delicious seasoned chicken or savory beans.", n: "Naturally Gluten-Free since we use 100% corn masa. Vegetarian and chicken options available." },
+    { t: "Tostadas $6 each", i: "https://githubusercontent.com", d: "Enjoy a crispy, traditional Mexican tostada in Vernon! Made with a crunchy corn tortilla layered with savory fried beans and your choice of delicious stew. Beautifully topped with fresh lettuce, sour cream, and your choice of parmesan or feta cheese. A perfect, authentic bite.", n: "" },
+    { t: "Atole $6", i: "https://githubusercontent.com", d: "Experience a warm cup of history with our traditional Mexican Atole in Vernon! This comforting pre-Hispanic beverage dates back thousands of years to the ancient origins of Mesoamerican culture. Made from cooked corn dough and milk, it is gently sweetened and infused with classic ingredients like vanilla, chocolate, or strawberry. Perfect for a cozy day in the Okanagan.", n: "An ancient, traditional beverage originating in Mesoamerica. Naturally gluten-free. Ask your server for today's available flavors (Vanilla, Chocolate, or Strawberry). Contains dairy." },
+    { t: "Jericalla $6", i: "https://githubusercontent.com", d: "Discover Guadalajara's most famous hidden gem right here in Vernon, BC! A unique, traditional Mexican baked custard made from whole milk, eggs, cinnamon, and vanilla. It features a silky, smooth texture similar to flan, but with an accidentally iconic, beautifully roasted golden-brown top. A legendary tapatío treat!", n: "Proudly the only restaurant serving authentic Jericalla in British Columbia! Originating in the 18th century at Guadalajara's Hospicio Cabañas, a nun accidentally left this custard in the oven too long. The burnt top was a mistake the children loved, creating a timeless Jalisco tradition. Contains dairy and eggs. Naturally Gluten-Free." },
+    { t: "Margaritas $11", i: "https://githubusercontent.com", d: "Treat yourself to the best handcrafted Margaritas in Vernon, BC! Made fresh with premium tequila and fresh-squeezed lime juice. Choose your favorite style: served in a classic salted-rim martini glass or with a traditional, savory chili-powder rim. A crisp, authentic tapatío cocktail perfect for any day in the Okanagan.", n: "" },
+    { t: "Michelada $10", i: "https://githubusercontent.com", d: "Cool down with the best authentic Mexican beer cocktail in Vernon! Our famous Michelada is a savory, spicy, and deeply refreshing mix featuring a crisp, ice-cold beer. Served in a traditional Tajín-rimmed glass with fresh lime juice, Clamato, and our exclusive house-blend of authentic savory sauces. The ultimate tapatío refreshment!", n: "" },
+    { t: "Rusa Tapatia $6", i: "https://githubusercontent.com", d: "Quench your thirst with our ultimate refreshing Mexican Rusa Tapatía in Vernon! A traditional, bubbly beverage straight from Guadalajara. We craft it with crisp sparkling soda, fresh lemon juice, sea salt, and a special splash of premium local British Columbia grapefruit juice for the perfect citrus twist.", n: "Our unique twist on a Jalisco classic, proudly featuring locally sourced BC grapefruit juice! Naturally Gluten-Free, vegan, and alcohol-free. Non-alcoholic cocktail." },
+    { t: "Side of Refried Beans $4", i: "https://githubusercontent.com", d: "Complete your authentic Mexican meal in Vernon with a side of our traditional refried pinto beans! Slowly simmered for a rich, creamy texture and generously topped with crumbled feta cheese. The classic savory companion for any dish.", n: "Naturally Gluten-Free. Can be served without cheese for a 100% vegan side." },
+    { t: "Fresh Homemade Guacamole $6", i: "https://githubusercontent.com", d: "Enjoy our fresh, made-from-scratch guacamole in Vernon! Handcrafted daily using ripe avocados, fresh lime juice, cilantro, and a touch of sea salt for a vibrant, creamy, and authentic Mexican flavor.", n: "Made fresh in-house daily. Naturally Gluten-Free and 100% vegan." },
+    { t: "Side of Mexican Red Rice $4", i: "https://githubusercontent.com", d: "A comforting side of traditional Mexican red rice, cooked to fluffy perfection in a savory, mildly seasoned tomato broth. The essential, flavorful accompaniment to pair with your favorite tacos, enchiladas, or mole.", n: "Naturally Gluten-Free and vegan." }
+  ];
 
-{ t: "Side of Mexican Red Rice $4", i: "github.com", d: "A comforting side of traditional Mexican red rice, cooked to fluffy perfection in a savory, mildly seasoned tomato broth. The essential, flavorful accompaniment to pair with your favorite tacos, enchiladas, or mole.", n: "Naturally Gluten-Free and vegan." }
-];
-let idx = 0;
-const thumbs = document.getElementById('ag-thumbs');
-items.forEach((x, k) => {
-const img = document.createElement('img');
-img.src = x.i; img.className = 'ag-thumb' + (k === 0 ? ' active' : '');
-img.onclick = () => setSlide(k);
-thumbs.appendChild(img);
-});
-function setSlide(k) {
-idx = (k + items.length) % items.length;
-document.getElementById('ag-img').src = items[idx].i;
-document.getElementById('ag-title').textContent = items[idx].t;
-document.getElementById('ag-desc').textContent = items[idx].d;
-const noteEl = document.getElementById('ag-note');
-noteEl.textContent = items[idx].n;
-noteEl.style.display = items[idx].n ? 'inline-block' : 'none';
-document.querySelectorAll('.ag-thumb').forEach((el, j) => el.classList.toggle('active', j === idx));
-}
-function moveSlide(s) { setSlide(idx + s); }
-setSlide(0);
+  let idx = 0;
+  const thumbs = document.getElementById('ag-thumbs');
+  if (thumbs) {
+    thumbs.innerHTML = '';
+    items.forEach((x, k) => {
+      const img = document.createElement('img');
+      img.src = x.i;
+      img.className = 'ag-thumb' + (k === 0 ? ' active' : '');
+      img.onclick = () => setSlide(k);
+      thumbs.appendChild(img);
+    });
+  }
+
+  function setSlide(k) {
+    idx = (k + items.length) % items.length;
+    document.getElementById('ag-img').src = items[idx].i;
+    document.getElementById('ag-title').textContent = items[idx].t;
+    document.getElementById('ag-desc').textContent = items[idx].d;
+    const noteEl = document.getElementById('ag-note');
+    noteEl.textContent = items[idx].n;
+    noteEl.style.display = items[idx].n ? 'inline-block' : 'none';
+    document.querySelectorAll('.ag-thumb').forEach((el, j) => el.classList.toggle('active', j === idx));
+  }
+
+  function moveSlide(s) {
+    setSlide(idx + s);
+  }
+
+  setSlide(0);
+</script>
 
 </section>
 
